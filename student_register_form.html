@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #eee5ff, #d8c5fa);
+            margin: 0;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(75, 35, 130, 0.2);
+        }
+        .header {
+            background: linear-gradient(120deg, #452078, #8146c9);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+        .header p {
+            margin-bottom: 0;
+            color: #eee1ff;
+        }
+        form {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            background: #eee4ff;
+            color: #57268e;
+            padding: 12px 15px;
+            border-radius: 9px;
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border-left: 5px solid #8146c9;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 25px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #33234b;
+            margin-bottom: 8px;
+        }
+        .required {
+            color: red;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #d5c2ee;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: #fcfaff;
+            transition: 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #8146c9;
+            box-shadow: 0 0 5px #c5a5ef;
+            background: white;
+        }
+        .gender-options {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            min-height: 42px;
+        }
+        .gender-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            margin: 0;
+        }
+        .gender-options input {
+            width: auto;
+            accent-color: #7436b5;
+        }
+        .address-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 25px;
+        }
+        .declaration {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #45305e;
+            font-size: 14px;
+        }
+        .declaration input {
+            width: auto;
+            accent-color: #7436b5;
+        }
+        .buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+        button {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+        .submit-btn {
+            background: linear-gradient(120deg, #57268e, #9251d0);
+            color: white;
+        }
+        .reset-btn {
+            background: #777;
+            color: white;
+        }
+        .submit-btn:hover {
+            background: #452078;
+            transform: translateY(-2px);
+        }
+        .reset-btn:hover {
+            background: #555;
+        }
+        .footer {
+            text-align: center;
+            color: #806b98;
+            font-size: 13px;
+            padding: 15px;
+            background: #f7f2ff;
+        }
+        @media(max-width: 650px) {
+            .form-grid, .address-grid {
+                grid-template-columns: 1fr;
+            }
+
+            form {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1> Student Registration Form</h1>
+    </div>
+    <form onsubmit="registerStudent(event)">
+        <!-- STUDENT DETAILS -->
+        <div class="section">
+            <div class="section-title">
+                1. Student Details
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Student ID <span class="required">*</span></label>
+                    <input type="text" id="studentId"
+                    placeholder="Enter Student ID" required>
+                </div>
+                <div class="form-group">
+                    <label>Gender <span class="required">*</span></label>
+
+                    <div class="gender-options">
+                        <label><input type="radio" name="gender" value="Male" required> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Student Name <span class="required">*</span></label>
+                    <input type="text" id="studentName"
+                    placeholder="Enter Full Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number <span class="required">*</span></label>
+                    <input type="tel" id="phone"
+                    placeholder="Enter 10-digit Phone Number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth <span class="required">*</span></label>
+                    <input type="date" id="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email <span class="required">*</span></label>
+                    <input type="email" id="email"
+                    placeholder="Enter Email Address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password <span class="required">*</span></label>
+                    <input type="password" id="password"
+                    placeholder="Enter Password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirm Password <span class="required">*</span></label>
+                    <input type="password" id="confirmPassword"
+                    placeholder="Confirm Password" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Branch <span class="required">*</span></label>
+                    <select id="branch" required>
+                        <option value="">Select Branch</option>
+                        <option>CSE</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                        <option>Mechanical</option>
+                        <option>Civil</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Year of Study <span class="required">*</span></label>
+                    <select id="year" required>
+                        <option value="">Select Year</option>
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+        <div class="section">
+
+            <div class="section-title">
+                 2. Parent Details
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Father's Name <span class="required">*</span></label>
+                    <input type="text" id="fatherName"
+                    placeholder="Enter Father's Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Mother's Name <span class="required">*</span></label>
+                    <input type="text" id="motherName"
+                    placeholder="Enter Mother's Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Father's Phone <span class="required">*</span></label>
+                    <input type="tel" id="fatherPhone"
+                    placeholder="Enter Father's Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <label>Mother's Phone</label>
+                    <input type="tel" id="motherPhone"
+                    placeholder="Enter Mother's Phone Number">
+                </div>
+                <div class="form-group">
+                    <label>Father's Occupation</label>
+                    <input type="text" id="fatherOccupation"
+                    placeholder="Enter Father's Occupation">
+                </div>
+                <div class="form-group">
+                    <label>Mother's Occupation</label>
+                    <input type="text" id="motherOccupation"
+                    placeholder="Enter Mother's Occupation">
+                </div>
+
+            </div>
+        </div>
+        <div class="section">
+
+            <div class="section-title">
+                 3. Address Details
+            </div>
+            <div class="address-grid">
+                <div class="form-group">
+                    <label>House Number / Street <span class="required">*</span></label>
+                    <input type="text" id="street"
+                    placeholder="Enter House Number and Street" required>
+                </div>
+                <div class="form-group">
+                    <label>State <span class="required">*</span></label>
+                    <input type="text" id="state"
+                    placeholder="Enter State" required>
+                </div>
+                <div class="form-group">
+                    <label>Village / Town <span class="required">*</span></label>
+                    <input type="text" id="village"
+                    placeholder="Enter Village or Town" required>
+                </div>
+                <div class="form-group">
+                    <label>PIN Code <span class="required">*</span></label>
+                    <input type="text" id="pincode"
+                    placeholder="Enter 6-digit PIN Code" required>
+                </div>
+                <div class="form-group">
+                    <label>District <span class="required">*</span></label>
+                    <input type="text" id="district"
+                    placeholder="Enter District" required>
+                </div>
+            </div>
+        </div>
+        <div class="declaration">
+            <input type="checkbox" id="declaration" required>
+            <label for="declaration">
+                I declare that all the information provided above is correct.
+            </label>
+        </div>
+        <div class="buttons">
+
+            <button type="submit" class="submit-btn">
+                ✈ Submit Registration
+            </button>
+            <button type="reset" class="reset-btn">
+                ↻ Reset
+            </button>
+        </div>
+    </form>
+    <div class="footer">
+        Student Registration Portal | All Rights Reserved
+    </div>
+</div>
+<script>
+function registerStudent(event) {
+    event.preventDefault();
+    let phone = document.getElementById("phone").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let fatherPhone = document.getElementById("fatherPhone").value;
+    let motherPhone = document.getElementById("motherPhone").value;
+    let pincode = document.getElementById("pincode").value;
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Please enter a valid 10-digit student phone number!");
+        return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("Please enter a valid email address!");
+        return;
+    }
+    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[@#$%&*!]).{8,}$/.test(password)) {
+        alert("Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number and one special character!");
+        return;
+    }
+    if (password !== confirmPassword) {
+        alert("Password and Confirm Password do not match!");
+        return;
+    }
+    if (!/^[0-9]{10}$/.test(fatherPhone)) {
+        alert("Please enter a valid 10-digit Father's phone number!");
+        return;
+    }
+    if (motherPhone !== "" && !/^[0-9]{10}$/.test(motherPhone)) {
+        alert("Please enter a valid 10-digit Mother's phone number!");
+        return;
+    }
+    if (!/^[0-9]{6}$/.test(pincode)) {
+        alert("Please enter a valid 6-digit PIN Code!");
+        return;
+    }
+    alert("Student Registered Successfully!");
+    event.target.reset();
+}
+</script>
